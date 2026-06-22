@@ -1073,56 +1073,37 @@ main {
   padding: 2rem;
 }
 
-/* Process - subtle 3D depth, hover lift, and entrance animation */
-.process-copy,
-.process-content {
-  perspective: 1000px;
+/* Process - 3D depth, hover lift, and workflow signal animation */
+.process-cards-grid {
+  perspective: 1100px;
   transform-style: preserve-3d;
 }
 
-.process-cards-grid,
-.process-steps,
-.process-step-list,
-.process-compact-list {
-  transform-style: preserve-3d;
-}
-
-.process-card,
-.process-step-row,
-.process-step-card,
-.process-compact-row {
+/* Process cards entrance animation */
+.process-card {
   transform-style: preserve-3d;
   will-change: transform, opacity;
-  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
   opacity: 0;
-  animation: processStepIn 0.65s ease forwards;
+  animation: processCardReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-.process-card:nth-child(1),
-.process-step-row:nth-child(1),
-.process-step-card:nth-child(1),
-.process-compact-row:nth-child(1) {
-  animation-delay: 0.06s;
+.process-card:nth-child(1) {
+  animation-delay: 0.08s;
 }
 
-.process-card:nth-child(2),
-.process-step-row:nth-child(2),
-.process-step-card:nth-child(2),
-.process-compact-row:nth-child(2) {
-  animation-delay: 0.14s;
+.process-card:nth-child(2) {
+  animation-delay: 0.16s;
 }
 
-.process-card:nth-child(3),
-.process-step-row:nth-child(3),
-.process-step-card:nth-child(3),
-.process-compact-row:nth-child(3) {
-  animation-delay: 0.22s;
+.process-card:nth-child(3) {
+  animation-delay: 0.24s;
 }
 
-@keyframes processStepIn {
+@keyframes processCardReveal {
   from {
     opacity: 0;
-    transform: translateY(10px) translateZ(0);
+    transform: translateY(14px) translateZ(-10px);
   }
   to {
     opacity: 1;
@@ -1130,40 +1111,24 @@ main {
   }
 }
 
-/* Process perspective (left-side content only) */
-.process-content {
-  perspective: 1100px;
-  transform-style: preserve-3d;
-}
-
-.process-steps,
-.process-step-list,
-.process-compact-list {
-  transform-style: preserve-3d;
-}
-
-/* Workflow signal pulse on step numbers */
-.process-step-number,
-.process-compact-number {
+/* Workflow signal pulse on badge numbers */
+.process-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transform: translateZ(30px);
   animation: processNumberPulse 6s ease-in-out infinite;
 }
 
-.process-step-row:nth-child(1) .process-step-number,
-.process-step-card:nth-child(1) .process-step-number,
-.process-compact-row:nth-child(1) .process-compact-number {
+.process-card:nth-child(1) .process-badge {
   animation-delay: 0s;
 }
 
-.process-step-row:nth-child(2) .process-step-number,
-.process-step-card:nth-child(2) .process-step-number,
-.process-compact-row:nth-child(2) .process-compact-number {
+.process-card:nth-child(2) .process-badge {
   animation-delay: 0.8s;
 }
 
-.process-step-row:nth-child(3) .process-step-number,
-.process-step-card:nth-child(3) .process-step-number,
-.process-compact-row:nth-child(3) .process-compact-number {
+.process-card:nth-child(3) .process-badge {
   animation-delay: 1.6s;
 }
 
@@ -1178,70 +1143,23 @@ main {
   }
 }
 
-/* Process row hover lift */
-.process-step-row:hover,
-.process-step-card:hover,
-.process-compact-row:hover {
+/* Process card hover lift */
+.process-card:hover {
   transform: translateX(6px) translateY(-3px) translateZ(22px) rotateY(-2deg);
   box-shadow: 0 20px 58px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 
-/* Process row reveal animation */
-.process-step-row,
-.process-step-card,
-.process-compact-row {
-  opacity: 0;
-  animation: processRowReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.process-step-row:nth-child(1),
-.process-step-card:nth-child(1),
-.process-compact-row:nth-child(1) {
-  animation-delay: 0.08s;
-}
-
-.process-step-row:nth-child(2),
-.process-step-card:nth-child(2),
-.process-compact-row:nth-child(2) {
-  animation-delay: 0.18s;
-}
-
-.process-step-row:nth-child(3),
-.process-step-card:nth-child(3),
-.process-compact-row:nth-child(3) {
-  animation-delay: 0.28s;
-}
-
-@keyframes processRowReveal {
-  from {
-    opacity: 0;
-    transform: translateY(12px) translateZ(-8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) translateZ(0);
-  }
-}
-
 /* Process title and paragraph depth */
-.process-step-copy h3,
-.process-compact-copy h3 {
+.process-card h3 {
   transform: translateZ(20px);
 }
 
-.process-step-copy p,
-.process-compact-copy p {
+.process-card p {
   transform: translateZ(10px);
 }
 
-/* Optional subtle white light sweep on hover (transparent, non-colored)
-   Only uses absolute positioning on elements that already have
-   position: relative and overflow: hidden (process-card already does).
-*/
-/* Subtle row light sweep (only process-step rows, not cards) */
-.process-step-row::after,
-.process-step-card::after,
-.process-compact-row::after {
+/* Subtle card light sweep */
+.process-card::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1253,9 +1171,7 @@ main {
   pointer-events: none;
 }
 
-.process-step-row:hover::after,
-.process-step-card:hover::after,
-.process-compact-row:hover::after {
+.process-card:hover::after {
   opacity: 1;
   transform: translateX(120%);
 }
@@ -1263,16 +1179,14 @@ main {
 /* Mobile and accessibility rules */
 /* Process + About + Clarity mobile rules */
 @media (max-width: 768px) {
-  .process-content,
+  .process-card,
   .about-content,
   .clarity-content {
     transform: none !important;
     perspective: none !important;
   }
 
-  .process-step-row:hover,
-  .process-step-card:hover,
-  .process-compact-row:hover,
+  .process-card:hover,
   .clarity-principle:hover,
   .clarity-row:hover,
   .clarity-card:hover {
@@ -1287,8 +1201,8 @@ main {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .process-content,
-  .process-content *,
+  .process-card,
+  .process-card *,
   .about-content,
   .about-content *,
   .clarity-content,
